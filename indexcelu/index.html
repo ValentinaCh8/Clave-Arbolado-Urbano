@@ -84,7 +84,7 @@ button:hover { background: #2d6044; }
 <div id="introOverlay" aria-hidden="false" role="dialog">
   <div id="introSlides">
     <div class="slide active" data-index="0"><h1>Árboles Urbanos de Córdoba: Clave dicotómica para identificar especies vegetales de la ciudad</h1><p style="margin-top:10px;">Pulsa la flecha para continuar</p><div class="navArrow"><button class="arrowBtn" id="nextToExplain" aria-label="Siguiente" type="button">&rarr;</button></div><img id="introLogo" src="../Captura%20de%20pantalla%202026-11-10%20181144.png" alt="Logos de la Universidad Nacional de Córdoba y de la Facultad de Ciencias Exactas, Físicas y Naturales" /></div>
-    <div class="slide" data-index="1"><h1>¿Qué es una clave dicotómica?</h1><p>Es una herramienta de identificación, similar a una guía. A través de una serie de preguntas de decisión, que presentan dos opciones, podemos llegar a identificar y reconocer una especie. Si estás usándola desde el celular, recomendamos ponerla de forma horizontal, o seleccionar la opción “Sitio para computadora” en el menú de la página web, para poder observar las imágenes de cada opción.</p><div class="navArrow"><button class="arrowBtn" id="startApp" aria-label="Comenzar" type="button">&rarr;</button></div></div>
+    <div class="slide" data-index="1"><h1>¿Qué es una clave dicotómica?</h1><p>Es una herramienta de identificación, similar a una guía. A través de una serie de dilemas que presentan dos opciones, podemos llegar a identificar y reconocer una especie.</p><div class="navArrow"><button class="arrowBtn" id="startApp" aria-label="Comenzar" type="button">&rarr;</button></div></div>
   </div>
 </div>
 <div id="pdfPreviewModal" role="dialog" aria-modal="true" aria-labelledby="pdfTitle"><div id="pdfPreviewContainer"><div id="pdfHeader"><h2 id="pdfTitle">Previsualización del PDF</h2><button id="pdfCloseBtn" aria-label="Cerrar" type="button">&times;</button></div><div id="pdfCanvasContainer"><canvas id="pdfCanvas"></canvas></div><div id="pdfControls"><button id="pdfPrevBtn" type="button">← Anterior</button><span id="pdfPageInfo">Página 1</span><button id="pdfNextBtn" type="button">Siguiente →</button></div></div></div>
@@ -95,7 +95,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/p
 const assetRoot='../';
 const imageMap={"1":"1.jpg","2a":"2.jpg","3a":"3.jpg","4a":"4.jpg","5a_pinnadas":"6.jpg","6a_pinnadas":"8.jpg","4b":"7.jpg","5a_palmadas":"9.jpg","6a_palmadas":"10.jpg","7a":"11.jpg","3b":"13.jpg"};
 const nodes={
-"1":{a:{text:"Plantas con un eje único desde la base. Árboles",goto:"2a"},b:{text:"Arbustos",result:"Arbustos"}},
+"1":{a:{text:"Plantas con un eje único desde la base. Árboles. (Click aquí para elegir esta opción)",goto:"2a"},b:{text:"Arbustos",result:"No hay una clave para distinguir arbustos. Fin"}},
 "2a":{a:{text:"Plantas con un eje sin ramificaciones laterales. Hojas agrupadas en el extremo superior",goto:"3a"},b:{text:"Plantas con ramas a lo largo. Hojas distribuidas en ramas laterales y terminales",goto:"3b"}},
 "3a":{a:{text:"Hojas pinnadas",goto:"4a"},b:{text:"Hojas palmadas",goto:"4b"}},
 "4a":{a:{text:"Hojas con pecíolo no espinoso",result:"Syagrus romanzoffiana (Palmera Pindó)"},b:{text:"Hojas con pecíolo espinoso",goto:"5a_pinnadas"}},
