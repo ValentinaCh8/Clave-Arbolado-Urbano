@@ -10,38 +10,39 @@ html, body { height: 100%; margin: 0; padding: 0; }
 img, video, iframe { max-width: 100%; height: auto; display: block; }
 body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Arial, sans-serif; font-size: 16px; line-height: 1.5; display: flex; height: 100vh; background: #f5f7fb; overflow: hidden; }
 #left { flex: 0 0 300px; width: 300px; padding: 16px; background: #f5f7fb; overflow-y: auto; z-index: 10; box-shadow: 2px 0 5px rgba(0,0,0,0.1); }
-.card { background: #fff; padding: 16px; margin-bottom: 12px; border-radius: 10px; cursor: pointer; border: 2px solid #e0e0e0; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-.card:hover { background: #f0f8ff; border-color: #d6c69a; box-shadow: 0 4px 8px rgba(0,0,0,0.15); transform: translateY(-2px); }
-.card h3 { margin: 0 0 8px 0; font-size: 18px; color: #d6c69a; }
+.card { background: #fff; padding: 16px; margin-bottom: 12px; border-radius: 10px; cursor: pointer; border: 2px solid #d5e5dc; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.card:hover { background: #edf6f0; border-color: #3d7656; box-shadow: 0 4px 8px rgba(0,0,0,0.15); transform: translateY(-2px); }
+.card h3 { margin: 0 0 8px 0; font-size: 18px; color: #286044; }
 .card p { margin: 0; color: #333; font-size: 16px; }
-#dilemaId { color: #d6c69a; font-weight: bold; }
-button { width: 100%; min-height: 44px; padding: 12px; background: #d6c69a; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background 0.3s; touch-action: manipulation; }
-button:hover { background: #c4b07a; }
-#canvasContainer { flex: 1 1 0; min-width: 0; min-height: 0; background: #dfeeff; position: relative; overflow: hidden; }
+#dilemaId { color: #286044; font-weight: bold; }
+button { width: 100%; min-height: 44px; padding: 12px; background: #3d7656; color: white; border: 2px solid #17231c; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background 0.3s; touch-action: manipulation; }
+button:hover { background: #2d6044; }
+#canvasContainer { flex: 1 1 0; min-width: 0; min-height: 0; background: #e8f1eb; position: relative; overflow: hidden; }
 #canvasContainer canvas { width: 100%; height: 100%; display: block; }
-#introOverlay { position: fixed; inset: 0; background: #f4e7c2; color: #000; display: flex; align-items: center; justify-content: center; z-index: 9999; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
-#introSlides { width: 100%; max-width: 900px; max-height: 100%; overflow-y: auto; background: #f7efd2; border-radius: 12px; padding: 28px; box-shadow: 0 8px 30px rgba(0,0,0,0.25); color: #111; }
+#introOverlay { position: fixed; inset: 0; background: #e5f0e8; color: #17231c; display: flex; align-items: center; justify-content: center; z-index: 9999; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+#introSlides { width: 100%; max-width: 900px; max-height: 100%; overflow-y: auto; background: #f3f8f4; border-radius: 12px; padding: 28px; box-shadow: 0 8px 30px rgba(20,50,32,0.2); color: #17231c; }
 .slide { display: none; }
 .slide.active { display: block; }
-.slide h1 { margin: 0 0 12px 0; font-size: 28px; color: #111; }
-.slide p { font-size: 18px; color: #111; line-height: 1.5; }
+.slide h1 { margin: 0 0 12px 0; font-size: 28px; color: #17231c; }
+.slide p { font-size: 18px; color: #24352b; line-height: 1.5; }
 .navArrow { margin-top: 20px; display: flex; justify-content: flex-end; }
-.arrowBtn { background: #d6c69a; color: #111; border: none; padding: 14px 18px; border-radius: 10px; cursor: pointer; font-size: 20px; }
-.arrowBtn:hover { background: #c4b07a; }
+.arrowBtn { width: auto; min-width: 68px; min-height: 68px; display: inline-flex; align-items: center; justify-content: center; background: #dcebe0; color: #17231c; border: 3px solid #111; padding: 10px 20px; border-radius: 14px; cursor: pointer; font-size: 34px; font-weight: 700; line-height: 1; transition: background 0.2s, transform 0.2s; }
+.arrowBtn:hover { background: #c4decc; transform: scale(1.04); }
+.arrowBtn:focus-visible { outline: 3px solid #3d7656; outline-offset: 3px; }
 #introLogo { display: block; width: min(100%, 560px); height: auto; max-height: 150px; object-fit: contain; margin: 18px auto 0; }
 .infoNote { margin-top: 12px; color: #222; font-size: 14px; }
 #pdfPreviewModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 10000; flex-direction: column; align-items: center; justify-content: center; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
 #pdfPreviewModal.open { display: flex; }
-#pdfPreviewContainer { background: #f4e7c2; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.3); width: 100%; max-width: 900px; height: 90vh; height: 90dvh; display: flex; flex-direction: column; overflow: hidden; }
-#pdfHeader { background: #d6c69a; color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px 12px 0 0; gap: 12px; }
+#pdfPreviewContainer { background: #e5f0e8; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.3); width: 100%; max-width: 900px; height: 90vh; height: 90dvh; display: flex; flex-direction: column; overflow: hidden; }
+#pdfHeader { background: #3d7656; color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px 12px 0 0; gap: 12px; }
 #pdfHeader h2 { margin: 0; font-size: 18px; }
-#pdfCloseBtn { background: white; color: #d6c69a; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 18px; font-weight: bold; }
-#pdfCloseBtn:hover { background: #f0f0f0; }
-#pdfCanvasContainer { flex: 1; min-height: 0; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 20px; background: #f5f5f5; }
-#pdfCanvas { border: 1px solid #ddd; background: white; max-width: 100%; height: auto; }
-#pdfControls { background: #f0f0f0; padding: 12px; display: flex; justify-content: center; gap: 10px; align-items: center; border-radius: 0 0 12px 12px; }
+#pdfCloseBtn { width: auto; background: white; color: #286044; border: 2px solid #17231c; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 18px; font-weight: bold; }
+#pdfCloseBtn:hover { background: #e8f1eb; }
+#pdfCanvasContainer { flex: 1; min-height: 0; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 20px; background: #f5f7f5; }
+#pdfCanvas { border: 1px solid #cbd8ce; background: white; max-width: 100%; height: auto; }
+#pdfControls { background: #eaf1ec; padding: 12px; display: flex; justify-content: center; gap: 10px; align-items: center; border-radius: 0 0 12px 12px; }
 #pdfControls button { width: auto; padding: 8px 16px; font-size: 14px; }
-#pdfPageInfo { color: #333; font-size: 14px; margin: 0 10px; }
+#pdfPageInfo { color: #24352b; font-size: 14px; margin: 0 10px; }
 .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
 @media (max-width: 700px) {
   html, body { height: 100%; }
@@ -56,6 +57,7 @@ button:hover { background: #c4b07a; }
   #introSlides { padding: 20px; }
   .slide h1 { font-size: clamp(22px, 6vw, 28px); }
   .slide p { font-size: 16px; }
+  .arrowBtn { min-width: 72px; min-height: 72px; font-size: 36px; border-width: 3px; }
   #introLogo { max-height: 90px; margin-top: 12px; }
   #pdfPreviewContainer { height: 90%; height: 90dvh; }
   #pdfCanvasContainer { padding: 8px; }
